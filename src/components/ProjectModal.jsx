@@ -1,7 +1,15 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, ExternalLink } from 'lucide-react';
 
 export default function ProjectModal({ project, onClose }) {
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
+
+  useEffect(() => {
+    if (project) {
+      setActiveGalleryIndex(project.initialGalleryIndex || 0);
+    }
+  }, [project]);
+
   useEffect(() => {
     if (!project) return undefined;
 
@@ -22,6 +30,13 @@ export default function ProjectModal({ project, onClose }) {
   }, [project, onClose]);
 
   if (!project) return null;
+
+  const activeMedia =
+    project.gallery && project.gallery.length > 0
+      ? project.gallery[activeGalleryIndex] || project.gallery[0]
+      : null;
+
+  const displayUrl = project.liveUrl || project.repoUrl || '';
 
   return (
     <div
@@ -55,21 +70,59 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         <div className="modal-body">
-          {project.screenshot && (
-            <div className="browser-frame">
-              <div className="browser-bar">
-                <span className="browser-url">
-                  {project.liveUrl.replace(/^https?:\/\//, '')}
-                </span>
+          {activeMedia ? (
+            <div className="modal-gallery">
+              <div className="browser-frame">
+                <div className="browser-bar">
+                  <span className="browser-url">{activeMedia.caption}</span>
+                </div>
+                <div className="modal-gallery-stage">
+                  <img
+                    src={activeMedia.src}
+                    alt={activeMedia.alt}
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
               </div>
-              <div className="browser-viewport">
-                <img
-                  src={project.screenshot}
-                  alt={project.screenshotAlt}
-                  referrerPolicy="no-referrer"
-                />
-              </div>
+
+              {project.gallery.length > 1 && (
+                <div className="modal-gallery-thumbs" role="tablist" aria-label="Selecionar imagem">
+                  {project.gallery.map((media, idx) => (
+                    <button
+                      key={media.src}
+                      type="button"
+                      role="tab"
+                      aria-selected={idx === activeGalleryIndex}
+                      className={`modal-thumb-btn ${idx === activeGalleryIndex ? 'is-active' : ''}`}
+                      onClick={() => setActiveGalleryIndex(idx)}
+                    >
+                      <img
+                        src={media.src}
+                        alt={media.alt}
+                        referrerPolicy="no-referrer"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
+          ) : (
+            project.screenshot && (
+              <div className="browser-frame">
+                <div className="browser-bar">
+                  <span className="browser-url">
+                    {displayUrl.replace(/^https?:\/\//, '')}
+                  </span>
+                </div>
+                <div className="browser-viewport">
+                  <img
+                    src={project.screenshot}
+                    alt={project.screenshotAlt}
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+              </div>
+            )
           )}
 
           <div>
@@ -123,7 +176,7 @@ export default function ProjectModal({ project, onClose }) {
           </button>
 
           <a
-            href={project.liveUrl}
+            href={displayUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-primary btn-sm"

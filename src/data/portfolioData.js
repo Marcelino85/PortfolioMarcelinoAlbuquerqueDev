@@ -210,9 +210,40 @@ export const COMPLEMENTARY_PROJECTS = [
     title: 'Fluxo de Pós-Venda Inteligente (AWS)',
     category: 'Arquitetura Serverless · Cloud & Contact Center',
     description:
-      'Arquitetura serverless de atendimento ao cliente automatizado integrando telefonia em nuvem, processamento de linguagem natural e funções sob demanda.',
-    stack: ['Amazon Connect', 'Amazon Lex V2', 'AWS Lambda', 'Python'],
-    repoUrl: 'https://github.com/Marcelino85'
+      'Arquitetura serverless de atendimento ao cliente automatizado integrando telefonia e chat em nuvem, processamento de linguagem natural, transcrição, logs e funções sob demanda para garantia, assistência técnica, troca/devolução e transbordo para agente.',
+    stack: ['Amazon Connect', 'Amazon Lex V2', 'AWS Lambda', 'Python', 'Amazon Transcribe'],
+    repoUrl: 'https://github.com/Marcelino85/aws-connect-support/tree/main',
+    liveUrl: 'https://github.com/Marcelino85/aws-connect-support/tree/main',
+    ctaLabel: 'Ver Repositório no GitHub',
+    features: [
+      'Roteamento inicial por voz ou texto com transcrição (Amazon Transcribe) e registro de log.',
+      'Fluxo de Defeito no Produto com coleta de modelo, número de série e nota fiscal, validação via AWS Lambda no banco de dados e retorno de protocolo de garantia.',
+      'Fluxo de Localização de Assistência Técnica por CEP ou Cidade retornando as unidades mais próximas no chat.',
+      'Fluxo de Troca ou Devolução com validação de nota fiscal, criação de caso e retorno de protocolo.',
+      'Transbordo inteligente para agente humano e pesquisa de nova solicitação ao final do atendimento.'
+    ],
+    gallery: [
+      {
+        src: '/assets/aistudio/image_29e3e67b.png',
+        alt: 'Diagrama de arquitetura do fluxo de pós-venda no Amazon Connect com Lambda, banco de dados e transbordo',
+        caption: 'Diagrama de Arquitetura e Roteamento'
+      },
+      {
+        src: '/assets/aistudio/image_cc82cc4d.png',
+        alt: 'Chat do Amazon Connect exibindo opções de atendimento e solicitação de CEP ou cidade',
+        caption: 'Atendimento Inicial e Coleta'
+      },
+      {
+        src: '/assets/aistudio/image_9a07fcc4.png',
+        alt: 'Chat retornando as três assistências técnicas mais próximas para Rio de Janeiro',
+        caption: 'Consulta de Assistência Técnica'
+      },
+      {
+        src: '/assets/aistudio/image_506bd363.png',
+        alt: 'Chat exibindo conclusão e encerramento automatizado do atendimento',
+        caption: 'Encerramento do Atendimento'
+      }
+    ]
   }
 ];
 

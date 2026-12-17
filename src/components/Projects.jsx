@@ -171,6 +171,33 @@ export default function Projects({ onSelectProject }) {
                   <p className="project-desc" style={{ marginTop: '10px' }}>
                     {item.description}
                   </p>
+
+                  {item.gallery && item.gallery.length > 0 && (
+                    <div className="complementary-gallery" aria-label={`Capturas de tela de ${item.title}`}>
+                      {item.gallery.map((media, idx) => (
+                        <button
+                          key={media.src}
+                          type="button"
+                          className="complementary-thumb-btn"
+                          onClick={() =>
+                            onSelectProject({
+                              ...item,
+                              initialGalleryIndex: idx
+                            })
+                          }
+                          title={`Ampliar: ${media.caption}`}
+                          aria-label={`Ampliar imagem: ${media.caption}`}
+                        >
+                          <img
+                            src={media.src}
+                            alt={media.alt}
+                            referrerPolicy="no-referrer"
+                            loading="lazy"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 <div
